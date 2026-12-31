@@ -1,5 +1,7 @@
 # tt-vjepa2
 
+[![checks](https://github.com/samspineai/tt-vjepa2/actions/workflows/ci.yml/badge.svg)](https://github.com/samspineai/tt-vjepa2/actions/workflows/ci.yml)
+
 Meta's [V-JEPA 2](https://arxiv.org/abs/2506.09985) video model running on **one Tenstorrent Blackhole chip** with
 TTNN: the video encoder, the classifier head (attentive pooler) and the predictor.
 
@@ -40,3 +42,12 @@ Details are in [models/experimental/vjepa2/README.md](models/experimental/vjepa2
 ## License
 
 Apache-2.0. Holds no weights. Not affiliated with Tenstorrent or Meta.
+
+## Checks without hardware
+
+```bash
+pip install pytest && python -m pytest tests -q
+```
+
+Every test should pass in a few seconds. They cover file syntax, links and stray machine paths, not behavior on a
+chip. [AGENTS.md](AGENTS.md) is a short guide for coding agents: what to run first and what needs hardware.
