@@ -14,9 +14,19 @@ TTNN: the video encoder, the classifier head (attentive pooler) and the predicto
 | ViT-L encoder, 64 frames (8,192 tokens) | 0.55 s | 17.6 s | feature PCC 0.994 |
 | Predictor, 64 frames, last quarter predicted from the rest | 0.16 s | 2.4 s | PCC 0.9997 |
 
+These numbers come from the files in [results/](results/), written by the two scripts in
+`models/experimental/vjepa2/perf/` (`check_cls.py` for the classifier rows, `check_model.py` for the encoder and
+predictor rows). The 12 clips are our own generated video clips and are not in this repository, so rerunning the
+scripts needs clips of your own. Timings are wall time: the chip figure is the warm calls after the first, and the
+host figure is one call per clip (2.39 to 2.53 s across the 12 clips). The host CPU model and its thread count were
+not recorded. The predictor PCC is end to end: the predictor was fed the chip's own encoder features. The shipped
+test is smaller: one synthetic clip at 16 frames.
+
 This is agreement with the reference model on our own test clips, not an accuracy score on a labeled dataset.
-One finding worth knowing: V-JEPA 2 is sensitive to 16-bit activations even in PyTorch (feature PCC 0.970 in
-bfloat16 on the host), so the default keeps the residual stream in float32 with bfloat16 weights.
+One finding worth knowing: V-JEPA 2 is sensitive to 16-bit activations even in PyTorch (feature PCC 0.971 in
+bfloat16 on the host, one clip, in `results/bfloat16_drift_one_clip.json`), so the default keeps the residual stream in float32
+with bfloat16 weights. Attention inputs (query, key, value) are cast to bfloat16 even in the default mode, because
+the attention op takes no float32.
 
 ## Run
 

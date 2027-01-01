@@ -1,0 +1,7 @@
+{
+ "clip": "talk30/take1-0.mp4",
+ "model": "facebook/vjepa2-vitl-fpc16-256-ssv2 encoder, 16 frames",
+ "pytorch_cpu_bfloat16_vs_fp32_feature_pcc": 0.97054,
+ "chip_default_vs_fp32_feature_pcc": 0.99511,
+ "chip_all_bfloat16_vs_fp32_feature_pcc": 0.96866
+}

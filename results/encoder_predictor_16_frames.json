@@ -1,0 +1,50 @@
+{
+ "ckpt": "facebook/vjepa2-vitl-fpc64-256",
+ "frames": 16,
+ "tokens": 2048,
+ "input": "talk30/take1-0.mp4",
+ "load_s": 0.8,
+ "cpu_encoder_s": 2.11,
+ "tt_encoder_s": [
+  0.103,
+  0.08,
+  0.08,
+  0.081,
+  0.08
+ ],
+ "encoder_pcc": 0.99511,
+ "predictor": {
+  "future_quarter": {
+   "context": 1536,
+   "target": 512,
+   "pcc_ref_features": 0.99994,
+   "pcc_end_to_end": 0.99967,
+   "pcc_vs_true_target": 0.52139,
+   "ref_pcc_vs_true_target": 0.52106,
+   "tt_s": [
+    4.348,
+    0.023,
+    0.022,
+    0.022,
+    0.022
+   ],
+   "cpu_s": 0.27
+  },
+  "all_to_all": {
+   "context": 2048,
+   "target": 2048,
+   "pcc_ref_features": 0.99994,
+   "pcc_end_to_end": 0.99982,
+   "pcc_vs_true_target": 0.55691,
+   "ref_pcc_vs_true_target": 0.55706,
+   "tt_s": [
+    3.759,
+    0.061,
+    0.061,
+    0.06,
+    0.06
+   ],
+   "cpu_s": 0.75
+  }
+ }
+}

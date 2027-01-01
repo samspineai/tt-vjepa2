@@ -33,8 +33,9 @@ The checkpoints are not in this repository. Downloading them is the user's call:
 - Run one chip job at a time. A second process that opens the same chip fails or hangs.
 - Do not reset or flash a card unasked. If a run hangs, stop the process and report it.
 - Tested on tt-metal commit `88318876`. On another commit, run the chip test first.
-- This repository keeps no raw result files, so the README numbers cannot be checked automatically. Treat them as
-  one measurement on one machine.
+- The README numbers come from `results/`, written by the scripts in `models/experimental/vjepa2/perf/`.
+  `tests/test_readme_numbers.py` checks the README against those files. Never edit a result file by hand. The chip
+  test itself runs one synthetic clip at 16 frames.
 
 ## Changing things
 

@@ -35,6 +35,9 @@ def test_classifier(mesh_device):
     tt_s = time.time() - t0
     f_pcc, l_pcc = pcc(feats, rfeat), pcc(logits, r.logits)
     logger.info(f"features pcc {f_pcc:.5f} logits pcc {l_pcc:.5f} chip {tt_s:.3f} s host {cpu_s:.2f} s")
+    # Bars below the usual 0.999: attention inputs are bfloat16 (the op takes no float32) and this model is
+    # sensitive to 16-bit activations. The README reports feature PCC 0.993 to 0.996 in this mode. Which of the
+    # two causes the gap was not isolated.
     assert f_pcc > 0.98 and l_pcc > 0.99
     assert int(logits.argmax()) == int(r.logits.argmax())
 
@@ -63,4 +66,6 @@ def test_encoder_and_predictor(mesh_device):
     p_pcc = pcc(pred(rfeat, ctx, tgt), rpred)
     p2_pcc = pcc(pred(feat, ctx, tgt), rpred)
     logger.info(f"encoder pcc {e_pcc:.5f} predictor pcc {p_pcc:.5f} end to end {p2_pcc:.5f}")
+    # The predictor alone on reference features holds the usual 0.999 bar. The encoder and the end-to-end path get
+    # lower bars for the same reason as in test_classifier (bfloat16 attention inputs).
     assert e_pcc > 0.98 and p_pcc > 0.999 and p2_pcc > 0.99

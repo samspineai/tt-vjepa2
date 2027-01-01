@@ -1,0 +1,371 @@
+{
+ "ckpt": "facebook/vjepa2-vitl-fpc16-256-ssv2",
+ "weights": "bf16",
+ "act": "fp32",
+ "cases": [
+  {
+   "name": "noise",
+   "feat_pcc": 0.99968,
+   "logits_pcc": 0.99998,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Rolling [something] on a flat surface",
+    "Moving [something] up",
+    "Letting [something] roll along a flat surface"
+   ],
+   "tt_top": [
+    "Rolling [something] on a flat surface",
+    "Moving [something] up",
+    "Letting [something] roll along a flat surface"
+   ],
+   "tt_s": [
+    5.026,
+    0.09,
+    0.089,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.38,
+   "layer_pcc": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.99999,
+    0.99999,
+    0.99999,
+    0.99998,
+    0.99997,
+    0.99997,
+    0.99995,
+    0.99993,
+    0.99991,
+    0.99987,
+    0.99984,
+    0.99983,
+    0.99973
+   ]
+  },
+  {
+   "name": "p30check/pp-grandpa-0.mp4",
+   "feat_pcc": 0.99327,
+   "logits_pcc": 0.99943,
+   "top1_same": true,
+   "top5_overlap": 4,
+   "ref_top": [
+    "Showing a photo of [something] to the camera",
+    "Squeezing [something]",
+    "Spinning [something] so it continues spinning"
+   ],
+   "tt_top": [
+    "Showing a photo of [something] to the camera",
+    "Squeezing [something]",
+    "Spinning [something] so it continues spinning"
+   ],
+   "tt_s": [
+    0.09,
+    0.09,
+    0.09,
+    0.089,
+    0.089
+   ],
+   "cpu_s": 2.53,
+   "layer_pcc": null
+  },
+  {
+   "name": "p30check/pp-host-b-0.mp4",
+   "feat_pcc": 0.99577,
+   "logits_pcc": 0.99739,
+   "top1_same": true,
+   "top5_overlap": 4,
+   "ref_top": [
+    "Throwing [something] in the air and letting it fall",
+    "Throwing [something] in the air and catching it",
+    "Spinning [something] so it continues spinning"
+   ],
+   "tt_top": [
+    "Throwing [something] in the air and letting it fall",
+    "Throwing [something] in the air and catching it",
+    "Spinning [something] so it continues spinning"
+   ],
+   "tt_s": [
+    0.089,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.5,
+   "layer_pcc": null
+  },
+  {
+   "name": "t15takes/take1-0.mp4",
+   "feat_pcc": 0.99309,
+   "logits_pcc": 0.99951,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Squeezing [something]",
+    "Showing that [something] is inside [something]",
+    "Moving [part] of [something]"
+   ],
+   "tt_top": [
+    "Squeezing [something]",
+    "Showing that [something] is inside [something]",
+    "Moving [part] of [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.089,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.4,
+   "layer_pcc": null
+  },
+  {
+   "name": "t15image/take1-0.mp4",
+   "feat_pcc": 0.99601,
+   "logits_pcc": 0.99983,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Squeezing [something]",
+    "Showing that [something] is inside [something]",
+    "Showing [something] to the camera"
+   ],
+   "tt_top": [
+    "Squeezing [something]",
+    "Showing [something] to the camera",
+    "Showing that [something] is inside [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.39,
+   "layer_pcc": null
+  },
+  {
+   "name": "talk30/take1-0.mp4",
+   "feat_pcc": 0.99511,
+   "logits_pcc": 0.99995,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Holding [something] next to [something]",
+    "Showing [something] to the camera",
+    "Showing [something] behind [something]"
+   ],
+   "tt_top": [
+    "Holding [something] next to [something]",
+    "Showing [something] to the camera",
+    "Showing [something] behind [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.089,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.39,
+   "layer_pcc": null
+  },
+  {
+   "name": "t5w/take1-0.mp4",
+   "feat_pcc": 0.99472,
+   "logits_pcc": 0.99943,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Showing [something] to the camera",
+    "Showing a photo of [something] to the camera",
+    "Holding [something]"
+   ],
+   "tt_top": [
+    "Showing [something] to the camera",
+    "Showing a photo of [something] to the camera",
+    "Showing [something] next to [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.4,
+   "layer_pcc": null
+  },
+  {
+   "name": "t30fix_b/take1-0.mp4",
+   "feat_pcc": 0.99571,
+   "logits_pcc": 0.99978,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Pretending to squeeze [something]",
+    "Throwing [something] in the air and catching it",
+    "Throwing [something] in the air and letting it fall"
+   ],
+   "tt_top": [
+    "Pretending to squeeze [something]",
+    "Throwing [something] in the air and catching it",
+    "Throwing [something] in the air and letting it fall"
+   ],
+   "tt_s": [
+    0.09,
+    0.089,
+    0.089,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.47,
+   "layer_pcc": null
+  },
+  {
+   "name": "native15_full/n15-host-0.mp4",
+   "feat_pcc": 0.99376,
+   "logits_pcc": 0.99958,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Showing [something] to the camera",
+    "Squeezing [something]",
+    "Pretending to squeeze [something]"
+   ],
+   "tt_top": [
+    "Showing [something] to the camera",
+    "Squeezing [something]",
+    "Pretending to squeeze [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.46,
+   "layer_pcc": null
+  },
+  {
+   "name": "t15takes/take2-0.mp4",
+   "feat_pcc": 0.99379,
+   "logits_pcc": 0.99984,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Squeezing [something]",
+    "Pretending to squeeze [something]",
+    "Showing that [something] is inside [something]"
+   ],
+   "tt_top": [
+    "Squeezing [something]",
+    "Pretending to squeeze [something]",
+    "Showing that [something] is inside [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.39,
+   "layer_pcc": null
+  },
+  {
+   "name": "talk30/take2-0.mp4",
+   "feat_pcc": 0.9959,
+   "logits_pcc": 0.99972,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Holding [something] next to [something]",
+    "Showing [something] next to [something]",
+    "Pretending to squeeze [something]"
+   ],
+   "tt_top": [
+    "Holding [something] next to [something]",
+    "Showing [something] next to [something]",
+    "Pretending to squeeze [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.41,
+   "layer_pcc": null
+  },
+  {
+   "name": "t5w/take2-0.mp4",
+   "feat_pcc": 0.9944,
+   "logits_pcc": 0.99866,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Showing [something] to the camera",
+    "Showing a photo of [something] to the camera",
+    "Showing [something] next to [something]"
+   ],
+   "tt_top": [
+    "Showing [something] to the camera",
+    "Showing a photo of [something] to the camera",
+    "Showing [something] next to [something]"
+   ],
+   "tt_s": [
+    0.09,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.47,
+   "layer_pcc": null
+  },
+  {
+   "name": "t5w/take3-0.mp4",
+   "feat_pcc": 0.99368,
+   "logits_pcc": 0.9997,
+   "top1_same": true,
+   "top5_overlap": 5,
+   "ref_top": [
+    "Showing [something] to the camera",
+    "Showing a photo of [something] to the camera",
+    "Showing [something] next to [something]"
+   ],
+   "tt_top": [
+    "Showing [something] to the camera",
+    "Showing a photo of [something] to the camera",
+    "Showing [something] next to [something]"
+   ],
+   "tt_s": [
+    0.089,
+    0.089,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "cpu_s": 2.4,
+   "layer_pcc": null
+  }
+ ],
+ "load_s": 0.9
+}

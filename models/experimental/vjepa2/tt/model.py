@@ -57,7 +57,8 @@ def position_ids(token_ids: torch.Tensor, grid_size: int):
 class _Base:
     def __init__(self, device, dtype=ttnn.float32, weights_dtype=ttnn.bfloat16):
         # dtype = the residual stream. float32 (default) keeps features at 0.995 correlation with the fp32
-        # reference on real video; bfloat16 is about 15% faster and drifts as much as PyTorch's own bf16 run (0.97).
+        # reference on real video; bfloat16 is faster (0.069 s against 0.09 s per 16-frame clip in the README) and
+        # drifts as much as PyTorch's own bf16 run (0.97).
         # Attention always runs on bfloat16 inputs (the SDPA op takes no float32).
         self.device = device
         self.dtype = dtype
